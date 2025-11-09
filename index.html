@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fair Shopping List</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Fair Shopping List</h1>
+
+        <section id="shopping-lists">
+            <h2>Shopping Lists</h2>
+            <div id="lists-container"></div>
+        </section>
+
+        <section id="controls">
+            <button id="undo-button">Undo</button>
+        </section>
+    </div>
+
+    <button id="toggle-list-btn">Add New List</button>
+    <section id="list-management">
+        <h2>Add New List</h2>
+        <form id="list-form">
+            <input type="text" id="new-list-name" placeholder="List Name" required>
+            <div id="new-list-coefficients"></div>
+            <button type="submit">Add List</button>
+        </form>
+    </section>
+
+    <button id="toggle-users-btn">Manage Users</button>
+    <section id="user-management">
+        <h2>Users</h2>
+        <form id="user-form">
+            <input type="text" id="new-user-name" placeholder="Name" required>
+            <button type="submit">Add User</button>
+        </form>
+        <div id="user-list"></div>
+ </section>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+      const SUPABASE_URL = 'YOUR_SUPABASE_URL_HERE'; 
+      const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY_HERE'; 
+      
+      try {
+           const { createClient } = supabase; 
+           window.supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+           console.log("Supabase client initialized successfully.");
+
+      } catch (error) {
+          console.error("Failed to initialize Supabase! Check your URL or Key.", error);
+          alert("Failed to initialize Supabase! Error: " + error.message);
+      }
+      
+    </script>
+    
+    <script src="app.js"></script>
+</body>
+</html>

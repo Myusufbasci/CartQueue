@@ -1,0 +1,450 @@
+/* General Reset and Box Sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+/* Section Styling */
+section {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* List Management Section - Collapsible */
+#list-management {
+    background-color: #f9f9f9;
+    border-top: 2px solid #ccc;
+    padding: 1rem;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease-out;
+    margin-bottom: 0;
+    border-radius: 0;
+}
+
+#list-management.active {
+    max-height: 800px;
+}
+
+/* Collapsible User Management Section */
+#user-management {
+    background-color: #f9f9f9;
+    border-top: 2px solid #ccc;
+    padding: 1rem;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease-out;
+    margin-bottom: 0;
+    border-radius: 0;
+}
+
+#user-management.active {
+    max-height: 500px;
+}
+
+/* Toggle Users Button */
+#toggle-users-btn,
+#toggle-list-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+#toggle-users-btn:hover,
+#toggle-list-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Form Styling */
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+input[type="text"],
+input[type="number"] {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    padding: 12px 24px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* User List */
+#user-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.user-item {
+    background: #f5f5f5;
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid #e0e0e0;
+}
+
+.user-item span {
+    font-weight: 600;
+}
+
+.user-item button {
+    padding: 6px 12px;
+    font-size: 14px;
+    background: #ff5252;
+}
+
+.user-item button:hover {
+    background: #ff1744;
+}
+
+/* Coefficient Inputs for New List Form */
+#new-list-coefficients {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 15px 0;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+}
+
+.coeff-input-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.coeff-input-item label {
+    font-weight: 600;
+    min-width: 100px;
+    color: #333;
+}
+
+.new-list-coeff-input {
+    flex: 1;
+    padding: 8px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.new-list-coeff-input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.empty-coeff-message {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    padding: 10px;
+}
+
+/* Lists Container */
+#lists-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* List Card */
+.list-card {
+    background: #fafafa;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.list-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.list-card h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 10px;
+}
+
+.list-coefficients {
+    background: #e3f2fd;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.list-coefficients strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #1976d2;
+}
+
+.list-coefficients span {
+    display: inline-block;
+    margin-right: 15px;
+    color: #555;
+}
+
+/* Purchase Slots Visualization */
+.list-card-visuals {
+    margin-top: 10px;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+    margin-bottom: 15px;
+}
+
+.user-slots {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.user-slots-name {
+    width: 80px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+}
+
+.slot-box {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #aaa;
+    background: #f0f0f0;
+    margin-right: 4px;
+    border-radius: 3px;
+}
+
+.slot-box.filled {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+}
+
+.next-user {
+    background: #4caf50;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.purchase-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.buy-button {
+    background: #4caf50;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.buy-button:hover {
+    background: #45a049;
+}
+
+.buy-button:disabled,
+.buy-button.disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.buy-button:disabled:hover,
+.buy-button.disabled:hover {
+    background: #ccc;
+    transform: none;
+}
+
+.manual-turn-container {
+    margin-bottom: 15px;
+}
+
+.manual-turn-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #666;
+}
+
+.manual-turn {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+}
+
+.delete-list-button {
+    width: 100%;
+    background: #ff5252;
+    margin-top: 10px;
+}
+
+.delete-list-button:hover {
+    background: #ff1744;
+}
+
+/* Controls Section */
+#controls {
+    text-align: center;
+}
+
+#undo-button {
+    background: #ff9800;
+    font-size: 18px;
+    padding: 15px 40px;
+}
+
+#undo-button:hover {
+    background: #f57c00;
+}
+
+#undo-button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Empty State Messages */
+.empty-message {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+    font-style: italic;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2em;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+        width: 100%;
+    }
+
+    #lists-container {
+        grid-template-columns: 1fr;
+    }
+
+    .user-item {
+        width: 100%;
+    }
+
+    section {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5em;
+    }
+
+    h2 {
+        font-size: 1.2em;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    #undo-button {
+        padding: 12px 30px;
+        font-size: 16px;
+    }
+}
